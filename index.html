@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>አማማ-2019 EC</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --blue-black: #0d1117;
+    --blue-dark: #161b22;
+    --blue-medium: #1e3a8a;
+    --gold: #d4af37;
+    --gold-light: #e6c158;
+    --success: #00c853;
+    --danger: #ff4444;
+    --warning: #ff9800;
+    --text-light: #f0f0f0;
+    --border-thick: 2px;
+    --border-thin: 1px;
+    --btn-height: 50px;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background: var(--blue-black);
+    color: var(--text-light);
+    min-height: 100vh;
+    -webkit-user-select: none;
+    user-select: none;
+    font-size: 16px;
+    line-height: 1.4;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Mobile-first full screen layout */
+.app-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Header - Mode icon only */
+.app-header {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-black));
+    border-bottom: var(--border-thick) solid var(--gold);
+    padding: 10px 20px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin: 10px 10px 0 10px;
+    border-radius: 10px 10px 0 0;
+}
+
+.app-title {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    flex: 1;
+    padding: 0 10px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 28px;
+    cursor: pointer;
+    min-width: 50px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Main content area */
+.app-main {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 15px;
+}
+
+/* Bottom Navigation - Icons only */
+.app-nav {
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-black));
+    border-top: var(--border-thick) solid var(--gold);
+    height: 70px;
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    margin: 0 10px 10px 10px;
+    border-radius: 0 0 10px 10px;
+}
+
+.nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+    color: var(--gold-light);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gold);
+}
+
+.nav-icon {
+    font-size: 28px;
+}
+
+/* Section styling */
+.section {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Panel styling */
+.panel {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.95), rgba(13, 17, 23, 0.95));
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    width: 100%;
+}
+
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 11px;
+    pointer-events: none;
+}
+
+/* Section headers */
+.section-header {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: var(--border-thin) solid var(--gold);
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    height: var(--btn-height);
+    background: linear-gradient(135deg, var(--blue-medium), var(--blue-dark));
+    border: var(--border-thin) solid var(--gold);
+    color: var(--gold);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, var(--blue-dark), var(--blue-medium));
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--blue-black);
+    font-weight: bold;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, rgba(0, 200, 83, 0.2), rgba(0, 200, 83, 0.1));
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, rgba(255, 68, 68, 0.2), rgba(255, 68, 68, 0.1));
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0.1));
+    border-color: var(--warning);
+    color: var(--warning);
+}
+
+/* Grid buttons */
+.btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.btn-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+/* Form elements */
+.input-group {
+    margin: 15px 0;
+}
+
+.input-label {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.input-field, .textarea-field, .select-field {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: var(--border-thin) solid var(--gold);
+    color: var(--text-light);
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.textarea-field {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.input-field:focus, .textarea-field:focus, .select-field:focus {
+    outline: none;
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+/* Members list */
+.members-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.member-item {
+    padding: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-item.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Selected member display */
+.selected-member {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 16px;
+    margin: 15px 0;
+}
+
+/* Balance display */
+.balance-container {
+    overflow-x: auto;
+    margin: 15px 0;
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-overflow-scrolling: touch;
+}
+
+.balance-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.balance-table th, .balance-table td {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.balance-table th {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+    color: var(--gold);
+    position: sticky;
+    top: 0;
+    font-weight: bold;
+}
+
+.balance-good {
+    color: var(--success);
+    font-weight: bold;
+}
+
+.balance-bad {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+/* Minutes display */
+.minutes-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-overflow-scrolling: touch;
+}
+
+.minute-item {
+    padding: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+}
+
+.minute-item:last-child {
+    border-bottom: none;
+}
+
+.minute-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.minute-author {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.minute-date {
+    color: #888;
+    font-size: 12px;
+}
+
+.minute-content {
+    color: var(--text-light);
+    font-size: 15px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+/* Transactions display */
+.transactions-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-overflow-scrolling: touch;
+}
+
+.transaction-item {
+    padding: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.transaction-type {
+    font-weight: bold;
+}
+
+.transaction-type.credit {
+    color: var(--success);
+}
+
+.transaction-type.debit {
+    color: var(--danger);
+}
+
+.transaction-amount {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.transaction-details {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Decisions display */
+.decisions-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border: var(--border-thin) solid var(--gold);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    -webkit-overflow-scrolling: touch;
+}
+
+.decision-item {
+    padding: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.decision-item:last-child {
+    border-bottom: none;
+}
+
+.decision-title {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.decision-content {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.decision-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 12px;
+}
+
+/* Admin controls - Always visible for admin */
+.admin-controls {
+    display: none;
+}
+
+.is-admin .admin-controls {
+    display: block !important;
+}
+
+/* Edit controls (admin only) */
+.edit-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.edit-btn {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1;
+}
+
+.edit-btn:active {
+    transform: scale(0.95);
+}
+
+.delete-btn {
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+/* File attachments */
+.file-attachments {
+    margin: 10px 0;
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.file-name {
+    flex: 1;
+    font-size: 14px;
+    color: var(--text-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-size {
+    font-size: 12px;
+    color: #888;
+    margin-left: 10px;
+}
+
+.file-preview {
+    max-width: 100%;
+    max-height: 200px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+}
+
+/* Import file input */
+.file-input-container {
+    position: relative;
+    margin: 15px 0;
+}
+
+.file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-input-label {
+    display: block;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(22, 27, 34, 0.2));
+    border: 2px dashed var(--gold);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.file-input-label:hover {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(22, 27, 34, 0.3));
+}
+
+/* Reset dropdown */
+.reset-dropdown {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.reset-btn {
+    width: 100%;
+    height: var(--btn-height);
+    background: linear-gradient(135deg, rgba(255, 68, 68, 0.2), rgba(255, 68, 68, 0.1));
+    border: var(--border-thin) solid var(--danger);
+    color: var(--danger);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: var(--blue-dark);
+    border: var(--border-thin) solid var(--danger);
+    border-radius: 10px;
+    min-width: 200px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    z-index: 1;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 5px;
+}
+
+.dropdown-content a {
+    color: var(--danger);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+.dropdown-content a:hover {
+    background: rgba(255, 68, 68, 0.1);
+}
+
+.reset-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+    font-style: italic;
+}
+
+/* Password protection overlay */
+.password-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.password-box {
+    background: var(--blue-dark);
+    border: var(--border-thick) solid var(--gold);
+    border-radius: 15px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.password-title {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.password-input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: var(--border-thin) solid var(--gold);
+    color: var(--text-light);
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--gold);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    .app-main {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .panel {
+        padding: 25px;
+    }
+    
+    .section-header {
+        font-size: 20px;
+    }
+    
+    .btn {
+        height: 55px;
+        font-size: 17px;
+    }
+    
+    .app-header, .app-nav {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .btn-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    
+    .app-header, .app-nav {
+        margin-left: 40px;
+        margin-right: 40px;
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.5);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.7);
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <div class="app-header">
+        <button class="mode-btn" id="modeToggle">👤</button>
+        <div class="app-title">አማማ-2019 EC</div>
+        <div style="width: 50px;"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="app-main">
+        <!-- Members Section -->
+        <div id="membersSection" class="section active">
+            <div class="panel">
+                <div class="section-header">👥 Members</div>
+                
+                <div class="selected-member" id="selectedMemberDisplay">
+                    Select a member
+                </div>
+                
+                <div class="members-list" id="membersList"></div>
+                
+                <!-- Admin controls -->
+                <div class="admin-controls">
+                    <div class="btn-grid">
+                        <button class="btn btn-success" onclick="App.addMember()">Add Member</button>
+                        <button class="btn btn-warning" onclick="App.editMember()">✏️ Edit</button>
+                        <button class="btn btn-danger" onclick="App.deleteMember()">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Balance Section -->
+        <div id="balanceSection" class="section">
+            <div class="panel">
+                <div class="section-header">💰 Balance</div>
+                
+                <div class="balance-container">
+                    <div id="balanceDisplay"></div>
+                </div>
+                
+                <!-- Admin controls -->
+                <div class="admin-controls">
+                    <div class="btn-grid">
+                        <button class="btn btn-success" onclick="App.autoAdjustAllBalances()">Adjust All</button>
+                        <div class="reset-dropdown">
+                            <button class="reset-btn">🔄 Reset</button>
+                            <div class="dropdown-content">
+                                <a onclick="App.resetCurrentBalance()">Reset Current Member</a>
+                                <a onclick="App.resetAllBalances()">Reset All Members</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Section -->
+        <div id="transactionsSection" class="section">
+            <div class="panel">
+                <div class="section-header">💳 Transactions</div>
+                
+                <div class="transactions-list" id="transactionsList"></div>
+                
+                <!-- Admin controls -->
+                <div class="admin-controls">
+                    <div class="section-header">➕ Add Transaction</div>
+                    <div class="input-group">
+                        <div class="input-label">Member:</div>
+                        <select class="select-field" id="transMember">
+                            <option value="">Select member</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Amount:</div>
+                        <input type="number" class="input-field" id="transAmount" placeholder="Amount" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Type:</div>
+                        <select class="select-field" id="transType">
+                            <option value="credit">💹 Credit (+)</option>
+                            <option value="debit">📉 Debit (-)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Description:</div>
+                        <input type="text" class="input-field" id="transDescription" placeholder="Transaction description">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Date:</div>
+                        <input type="date" class="input-field" id="transDate">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Attachments:</div>
+                        <div class="file-input-container">
+                            <input type="file" class="file-input" id="transactionFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx">
+                            <label class="file-input-label">📎 Click to attach files (PDF, Images, Text, etc.)</label>
+                        </div>
+                        <div id="transactionFilesList"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="App.saveTransaction()">Save Transaction</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minutes Section -->
+        <div id="minutesSection" class="section">
+            <div class="panel">
+                <div class="section-header">📝 Minutes</div>
+                
+                <div class="input-group">
+                    <div class="input-label">Write your minute/suggestion:</div>
+                    <textarea class="textarea-field" id="minuteText" placeholder="Write your ideas, suggestions, or feedback here..." rows="6"></textarea>
+                </div>
+                
+                <div class="admin-controls">
+                    <div class="input-group">
+                        <div class="input-label">Attachments:</div>
+                        <div class="file-input-container">
+                            <input type="file" class="file-input" id="minuteFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx">
+                            <label class="file-input-label">📎 Attach files to minute</label>
+                        </div>
+                        <div id="minuteFilesList"></div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="App.saveMinute()">Save Minute</button>
+                
+                <div class="minutes-list" id="minutesList"></div>
+            </div>
+        </div>
+
+        <!-- Decisions Section -->
+        <div id="decisionsSection" class="section">
+            <div class="panel">
+                <div class="section-header">🎯 Decisions</div>
+                
+                <div class="decisions-list" id="decisionsList"></div>
+                
+                <!-- Admin controls -->
+                <div class="admin-controls">
+                    <div class="section-header">➕ Add Decision</div>
+                    <div class="input-group">
+                        <div class="input-label">Title:</div>
+                        <input type="text" class="input-field" id="decisionTitle" placeholder="Decision title">
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Content:</div>
+                        <textarea class="textarea-field" id="decisionContent" placeholder="Decision details..." rows="4"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-label">Attachments:</div>
+                        <div class="file-input-container">
+                            <input type="file" class="file-input" id="decisionFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.txt,.doc,.docx">
+                            <label class="file-input-label">📎 Attach supporting documents</label>
+                        </div>
+                        <div id="decisionFilesList"></div>
+                    </div>
+                    <button class="btn btn-success" onclick="App.saveDecision()">Save Decision</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="adminSection" class="section">
+            <div class="panel">
+                <div class="section-header">⚙️ Admin Tools</div>
+                
+                <!-- Import Data -->
+                <div class="input-group">
+                    <div class="input-label">📥 Import Data & Files:</div>
+                    <div class="file-input-container">
+                        <input type="file" class="file-input" id="importFiles" multiple accept=".json,.pdf,.jpg,.jpeg,.png,.txt,.doc,.docx">
+                        <label class="file-input-label">📁 Click to import JSON data and files</label>
+                    </div>
+                    <div id="importFilesList"></div>
+                    <button class="btn btn-success" onclick="App.processImport()" style="margin-top: 10px;">Process Import</button>
+                </div>
+                
+                <!-- Export Data -->
+                <div class="input-group">
+                    <div class="input-label">📤 Export Data:</div>
+                    <div class="btn-grid">
+                        <button class="btn btn-primary" onclick="App.exportData()">Export JSON</button>
+                        <button class="btn btn-warning" onclick="App.exportAllFiles()">Export All Files</button>
+                    </div>
+                </div>
+                
+                <!-- System Tools -->
+                <div class="input-group">
+                    <div class="input-label">🔧 System Tools:</div>
+                    <div class="btn-grid-3">
+                        <button class="btn" onclick="App.backupData()">💾 Backup</button>
+                        <button class="btn btn-warning" onclick="App.restoreBackup()">🔄 Restore</button>
+                        <button class="btn btn-danger" onclick="App.clearAllData()">🗑️ Clear All</button>
+                    </div>
+                </div>
+                
+                <!-- System Status -->
+                <div class="input-group">
+                    <div class="input-label">📊 System Status:</div>
+                    <div id="systemStatus" style="padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px; font-size: 14px; white-space: pre-line;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Icons only) -->
+    <div class="app-nav">
+        <button class="nav-btn active" data-tab="members">
+            <span class="nav-icon">👥</span>
+        </button>
+        <button class="nav-btn" data-tab="balance">
+            <span class="nav-icon">💰</span>
+        </button>
+        <button class="nav-btn" data-tab="transactions">
+            <span class="nav-icon">💳</span>
+        </button>
+        <button class="nav-btn" data-tab="minutes">
+            <span class="nav-icon">📝</span>
+        </button>
+        <button class="nav-btn" data-tab="decisions">
+            <span class="nav-icon">🎯</span>
+        </button>
+        <button class="nav-btn" data-tab="admin">
+            <span class="nav-icon">⚙️</span>
+        </button>
+    </div>
+
+    <!-- Password Overlay -->
+    <div id="passwordOverlay" class="password-overlay" style="display: none;">
+        <div class="password-box">
+            <div class="password-title">🔒 Admin Access</div>
+            <input type="password" class="password-input" id="adminPassword" placeholder="Enter admin password" onkeypress="if(event.key==='Enter')App.verifyPassword()">
+            <div class="btn-grid">
+                <button class="btn btn-danger" onclick="App.hidePasswordOverlay()">Cancel</button>
+                <button class="btn btn-success" onclick="App.verifyPassword()">Verify</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const App = (function() {
+    'use strict';
+    
+    const ADMIN_PASS = "maki2123";
+    const STORAGE = "AMAMA_2019_DATA_FINAL";
+    const BACKUP_STORAGE = "AMAMA_BACKUP_DATA";
+    
+    let isAdmin = false;
+    let currentUser = null;
+    let data = null;
+    let currentTab = 'members';
+    let importFiles = [];
+    
+    // Initialize data
+    function initData() {
+        try {
+            const saved = localStorage.getItem(STORAGE);
+            if (saved) {
+                data = JSON.parse(saved);
+                validateData();
+            } else {
+                data = getDefaultData();
+            }
+        } catch (e) {
+            console.error("Error loading data:", e);
+            data = getDefaultData();
+        }
+        
+        updateUI();
+    }
+    
+    function getDefaultData() {
+        return {
+            members: [
+                {id: 1, name: "Assefa Gashaye", joinDate: "2019-09-11", active: true},
+                {id: 2, name: "Yihun Asmare", joinDate: "2019-09-11", active: true},
+                {id: 3, name: "Dawit Yirsaw", joinDate: "2019-09-11", active: true}
+            ],
+            balances: {},
+            minutes: [],
+            transactions: [],
+            decisions: [],
+            files: [],
+            settings: {
+                currency: "ETB",
+                version: "final"
+            },
+            lastUpdate: Date.now()
+        };
+    }
+    
+    function validateData() {
+        const defaults = getDefaultData();
+        for (const key in defaults) {
+            if (!data.hasOwnProperty(key)) {
+                data[key] = defaults[key];
+            }
+        }
+        
+        // Ensure all members have balances
+        data.members.forEach(member => {
+            if (!data.balances[member.id]) {
+                data.balances[member.id] = new Array(13).fill(0);
+            }
+        });
+    }
+    
+    // Save data
+    function saveData() {
+        data.lastUpdate = Date.now();
+        localStorage.setItem(STORAGE, JSON.stringify(data));
+        updateSystemStatus();
+    }
+    
+    // Password protection
+    function showPasswordOverlay() {
+        document.getElementById('passwordOverlay').style.display = 'flex';
+        document.getElementById('adminPassword').focus();
+    }
+    
+    function hidePasswordOverlay() {
+        document.getElementById('passwordOverlay').style.display = 'none';
+        document.getElementById('adminPassword').value = '';
+    }
+    
+    function verifyPassword() {
+        const password = document.getElementById('adminPassword').value;
+        if (password === ADMIN_PASS) {
+            isAdmin = true;
+            updateUI();
+            hidePasswordOverlay();
+        } else {
+            alert("Incorrect password!");
+            document.getElementById('adminPassword').value = '';
+        }
+    }
+    
+    // Update UI based on admin status
+    function updateUI() {
+        const modeToggle = document.getElementById('modeToggle');
+        const container = document.querySelector('.app-container');
+        
+        // Update mode toggle button
+        modeToggle.textContent = isAdmin ? '👑' : '👤';
+        modeToggle.onclick = isAdmin ? 
+            () => { isAdmin = false; updateUI(); } :
+            () => showPasswordOverlay();
+        
+        // Add/remove admin class from container
+        if (isAdmin) {
+            container.classList.add('is-admin');
+        } else {
+            container.classList.remove('is-admin');
+        }
+        
+        // Load current tab
+        loadCurrentTab();
+    }
+    
+    // Navigation
+    function initNavigation() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tab = this.getAttribute('data-tab');
+                switchTab(tab);
+            });
+        });
+    }
+    
+    function switchTab(tab) {
+        currentTab = tab;
+        
+        // Update active button
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-tab') === tab) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Show active section
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(tab + 'Section').classList.add('active');
+        
+        // Load tab content
+        loadCurrentTab();
+    }
+    
+    function loadCurrentTab() {
+        switch(currentTab) {
+            case 'members':
+                loadMembers();
+                break;
+            case 'balance':
+                loadBalances();
+                break;
+            case 'transactions':
+                loadTransactions();
+                loadTransactionForm();
+                break;
+            case 'minutes':
+                loadMinutes();
+                break;
+            case 'decisions':
+                loadDecisions();
+                break;
+            case 'admin':
+                loadAdminTools();
+                break;
+        }
+    }
+    
+    // Load members
+    function loadMembers() {
+        const membersList = document.getElementById('membersList');
+        const selectedDisplay = document.getElementById('selectedMemberDisplay');
+        
+        if (data.members.length === 0) {
+            membersList.innerHTML = '<div class="empty-state">No members yet</div>';
+            selectedDisplay.textContent = 'Select a member';
+            return;
+        }
+        
+        membersList.innerHTML = '';
+        
+        data.members.forEach(member => {
+            const div = document.createElement('div');
+            div.className = 'member-item' + (member.id === currentUser ? ' active' : '');
+            div.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-weight: ${member.id === currentUser ? 'bold' : 'normal'}">👤 ${member.name}</div>
+                        <div style="font-size: 12px; color: #888; margin-top: 5px;">
+                            Joined: ${member.joinDate} • ${member.active ? 'Active' : 'Inactive'}
+                        </div>
+                    </div>
+                    ${isAdmin ? `<button class="edit-btn" onclick="event.stopPropagation(); App.editMember(${member.id})">✏️</button>` : ''}
+                </div>
+            `;
+            div.onclick = () => {
+                currentUser = member.id;
+                selectedDisplay.textContent = `Selected: ${member.name}`;
+                loadMembers();
+            };
+            membersList.appendChild(div);
+        });
+        
+        // Update selected member display
+        if (currentUser) {
+            const member = data.members.find(m => m.id === currentUser);
+            if (member) {
+                selectedDisplay.textContent = `Selected: ${member.name}`;
+            }
+        } else if (data.members.length > 0) {
+            currentUser = data.members[0].id;
+            const member = data.members.find(m => m.id === currentUser);
+            selectedDisplay.textContent = `Selected: ${member.name}`;
+        }
+    }
+    
+    // Add member
+    function addMember() {
+        if (!isAdmin) return;
+        
+        const name = prompt("Enter new member name:");
+        if (name && name.trim()) {
+            const newId = Date.now();
+            data.members.push({
+                id: newId,
+                name: name.trim(),
+                joinDate: new Date().toISOString().split('T')[0],
+                active: true
+            });
+            
+            data.balances[newId] = new Array(13).fill(0);
+            saveData();
+            loadMembers();
+        }
+    }
+    
+    // Edit member
+    function editMember(memberId = currentUser) {
+        if (!isAdmin || !memberId) return;
+        
+        const member = data.members.find(m => m.id === memberId);
+        if (!member) return;
+        
+        const newName = prompt("Edit member name:", member.name);
+        if (newName === null) return;
+        
+        if (newName.trim()) {
+            member.name = newName.trim();
+            saveData();
+            loadMembers();
+        }
+    }
+    
+    // Delete member
+    function deleteMember() {
+        if (!isAdmin || !currentUser) return;
+        
+        const member = data.members.find(m => m.id === currentUser);
+        if (!member) return;
+        
+        if (confirm(`Delete member: ${member.name}?`)) {
+            const index = data.members.findIndex(m => m.id === currentUser);
+            data.members.splice(index, 1);
+            delete data.balances[currentUser];
+            
+            // Reset current user
+            if (data.members.length > 0) {
+                currentUser = data.members[0].id;
+            } else {
+                currentUser = null;
+            }
+            
+            saveData();
+            loadMembers();
+        }
+    }
+    
+    // Load balances
+    function loadBalances() {
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const months = ['መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት', 'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜ'];
+        
+        let html = '<table class="balance-table">';
+        html += '<tr><th>Member</th>';
+        
+        months.forEach(month => {
+            html += `<th>${month}</th>`;
+        });
+        
+        html += '<th>Total</th></tr>';
+        
+        data.members.forEach(member => {
+            if (!data.balances[member.id]) {
+                data.balances[member.id] = new Array(13).fill(0);
+            }
+            
+            const balances = data.balances[member.id];
+            let total = 0;
+            
+            html += `<tr><td style="text-align: left; font-weight: bold;">${member.name}</td>`;
+            
+            balances.forEach((balance, index) => {
+                const amount = Number(balance) || 0;
+                total += amount;
+                const statusClass = amount >= 0 ? 'balance-good' : 'balance-bad';
+                const editAction = isAdmin ? `onclick="App.editBalance(${member.id}, ${index})" style="cursor:pointer;"` : '';
+                
+                html += `<td class="${statusClass}" ${editAction}>${amount}</td>`;
+            });
+            
+            const totalClass = total >= 0 ? 'balance-good' : 'balance-bad';
+            html += `<td class="${totalClass}" style="font-weight: bold;">${total.toFixed(2)}</td>`;
+            html += '</tr>';
+        });
+        
+        html += '</table>';
+        balanceDisplay.innerHTML = html;
+    }
+    
+    // Edit balance
+    function editBalance(memberId, monthIndex) {
+        if (!isAdmin) return;
+        
+        const member = data.members.find(m => m.id === memberId);
+        const currentValue = data.balances[memberId][monthIndex] || 0;
+        const newValue = prompt(`Edit ${member.name}'s balance for month ${monthIndex + 1}:`, currentValue);
+        
+        if (newValue !== null && !isNaN(parseFloat(newValue))) {
+            data.balances[memberId][monthIndex] = parseFloat(newValue);
+            saveData();
+            loadBalances();
+        }
+    }
+    
+    // Auto adjust all balances
+    function autoAdjustAllBalances() {
+        if (!isAdmin) return;
+        
+        if (confirm("Adjust all balances based on averages?")) {
+            data.members.forEach(member => {
+                if (!data.balances[member.id]) {
+                    data.balances[member.id] = new Array(13).fill(0);
+                }
+                
+                let sum = 0;
+                let count = 0;
+                
+                data.members.forEach(otherMember => {
+                    if (otherMember.id !== member.id && data.balances[otherMember.id]) {
+                        data.balances[otherMember.id].forEach(balance => {
+                            sum += balance;
+                            count++;
+                        });
+                    }
+                });
+                
+                const average = count > 0 ? sum / count : 0;
+                data.balances[member.id] = data.balances[member.id].map(() => average);
+            });
+            
+            saveData();
+            loadBalances();
+        }
+    }
+    
+    // Reset current balance
+    function resetCurrentBalance() {
+        if (!isAdmin || !currentUser) return;
+        
+        if (confirm("Reset current member's balance to zero?")) {
+            data.balances[currentUser] = new Array(13).fill(0);
+            saveData();
+            loadBalances();
+        }
+    }
+    
+    // Reset all balances
+    function resetAllBalances() {
+        if (!isAdmin) return;
+        
+        if (confirm("Reset ALL balances to zero?")) {
+            data.members.forEach(member => {
+                data.balances[member.id] = new Array(13).fill(0);
+            });
+            saveData();
+            loadBalances();
+        }
+    }
+    
+    // Load transaction form
+    function loadTransactionForm() {
+        const transMember = document.getElementById('transMember');
+        transMember.innerHTML = '<option value="">Select member</option>';
+        
+        data.members.forEach(member => {
+            const option = document.createElement('option');
+            option.value = member.id;
+            option.textContent = member.name;
+            transMember.appendChild(option);
+        });
+        
+        // Set default date
+        document.getElementById('transDate').value = new Date().toISOString().split('T')[0];
+        
+        // File input handler
+        document.getElementById('transactionFiles').addEventListener('change', function(e) {
+            const filesList = document.getElementById('transactionFilesList');
+            filesList.innerHTML = '';
+            
+            Array.from(e.target.files).forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span class="file-icon">${getFileIcon(file.type)}</span>
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">(${formatFileSize(file.size)})</span>
+                `;
+                filesList.appendChild(div);
+            });
+        });
+    }
+    
+    // Load transactions
+    function loadTransactions() {
+        const transactionsList = document.getElementById('transactionsList');
+        
+        if (data.transactions.length === 0) {
+            transactionsList.innerHTML = '<div class="empty-state">No transactions yet</div>';
+            return;
+        }
+        
+        const sorted = [...data.transactions].sort((a, b) => 
+            new Date(b.date) - new Date(a.date)
+        );
+        
+        transactionsList.innerHTML = '';
+        
+        sorted.forEach(trans => {
+            const member = data.members.find(m => m.id === trans.memberId);
+            const div = document.createElement('div');
+            div.className = 'transaction-item';
+            
+            let attachmentsHTML = '';
+            if (trans.attachments && trans.attachments.length > 0) {
+                attachmentsHTML = '<div class="file-attachments" style="margin-top: 10px;">';
+                trans.attachments.forEach(file => {
+                    attachmentsHTML += `
+                        <div class="file-item">
+                            <span class="file-icon">${getFileIcon(file.type)}</span>
+                            <span class="file-name">${file.name}</span>
+                            ${isAdmin ? `<button class="edit-btn delete-btn" onclick="App.deleteTransactionFile(${trans.id}, '${file.id}')">🗑️</button>` : ''}
+                        </div>
+                    `;
+                });
+                attachmentsHTML += '</div>';
+            }
+            
+            div.innerHTML = `
+                <div class="transaction-header">
+                    <div class="transaction-type ${trans.type}">${trans.type === 'credit' ? '💹 Credit' : '📉 Debit'}</div>
+                    <div class="transaction-amount ${trans.type === 'credit' ? 'balance-good' : 'balance-bad'}">
+                        ${trans.type === 'credit' ? '+' : '-'}${trans.amount}
+                    </div>
+                </div>
+                <div class="transaction-details">
+                    <div><strong>Member:</strong> ${member ? member.name : 'Unknown'}</div>
+                    <div><strong>Description:</strong> ${trans.description || 'N/A'}</div>
+                    <div><strong>Date:</strong> ${trans.date}</div>
+                    ${attachmentsHTML}
+                    ${isAdmin ? `
+                        <div class="edit-controls">
+                            <button class="edit-btn" onclick="App.editTransaction(${trans.id})">✏️ Edit</button>
+                            <button class="edit-btn delete-btn" onclick="App.deleteTransaction(${trans.id})">🗑️ Delete</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            transactionsList.appendChild(div);
+        });
+    }
+    
+    // Save transaction
+    function saveTransaction() {
+        if (!isAdmin) return;
+        
+        const memberId = document.getElementById('transMember').value;
+        const amount = document.getElementById('transAmount').value;
+        const type = document.getElementById('transType').value;
+        const description = document.getElementById('transDescription').value.trim();
+        const date = document.getElementById('transDate').value;
+        const files = document.getElementById('transactionFiles').files;
+        
+        if (!memberId || !amount || !description || !date) {
+            alert("Please fill all required fields");
+            return;
+        }
+        
+        const amountNum = parseFloat(amount);
+        if (isNaN(amountNum) || amountNum <= 0) {
+            alert("Invalid amount");
+            return;
+        }
+        
+        const transaction = {
+            id: Date.now(),
+            memberId: parseInt(memberId),
+            amount: amountNum,
+            type: type,
+            description: description,
+            date: date,
+            timestamp: new Date().toISOString()
+        };
+        
+        // Process attachments
+        if (files.length > 0) {
+            transaction.attachments = [];
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const fileData = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result.split(',')[1],
+                        uploaded: new Date().toISOString()
+                    };
+                    transaction.attachments.push(fileData);
+                    
+                    // Save after all files are processed
+                    if (transaction.attachments.length === files.length) {
+                        data.transactions.push(transaction);
+                        saveData();
+                        loadTransactions();
+                        clearTransactionForm();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        } else {
+            data.transactions.push(transaction);
+            saveData();
+            loadTransactions();
+            clearTransactionForm();
+        }
+    }
+    
+    function clearTransactionForm() {
+        document.getElementById('transMember').value = '';
+        document.getElementById('transAmount').value = '';
+        document.getElementById('transDescription').value = '';
+        document.getElementById('transDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('transactionFiles').value = '';
+        document.getElementById('transactionFilesList').innerHTML = '';
+    }
+    
+    // Edit transaction
+    function editTransaction(transId) {
+        if (!isAdmin) return;
+        
+        const transaction = data.transactions.find(t => t.id === transId);
+        if (!transaction) return;
+        
+        const newAmount = prompt("Edit amount:", transaction.amount);
+        if (newAmount === null) return;
+        
+        const newDescription = prompt("Edit description:", transaction.description);
+        if (newDescription === null) return;
+        
+        const amountNum = parseFloat(newAmount);
+        if (!isNaN(amountNum)) {
+            transaction.amount = amountNum;
+        }
+        
+        if (newDescription.trim()) {
+            transaction.description = newDescription.trim();
+        }
+        
+        saveData();
+        loadTransactions();
+    }
+    
+    // Delete transaction
+    function deleteTransaction(transId) {
+        if (!isAdmin) return;
+        
+        if (confirm("Delete this transaction?")) {
+            const index = data.transactions.findIndex(t => t.id === transId);
+            if (index > -1) {
+                data.transactions.splice(index, 1);
+                saveData();
+                loadTransactions();
+            }
+        }
+    }
+    
+    // Delete transaction file
+    function deleteTransactionFile(transId, fileId) {
+        if (!isAdmin) return;
+        
+        const transaction = data.transactions.find(t => t.id === transId);
+        if (!transaction || !transaction.attachments) return;
+        
+        const index = transaction.attachments.findIndex(f => f.id === fileId);
+        if (index > -1) {
+            transaction.attachments.splice(index, 1);
+            saveData();
+            loadTransactions();
+        }
+    }
+    
+    // Load minutes
+    function loadMinutes() {
+        const minutesList = document.getElementById('minutesList');
+        
+        // Setup file input
+        document.getElementById('minuteFiles').addEventListener('change', function(e) {
+            const filesList = document.getElementById('minuteFilesList');
+            filesList.innerHTML = '';
+            
+            Array.from(e.target.files).forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span class="file-icon">${getFileIcon(file.type)}</span>
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">(${formatFileSize(file.size)})</span>
+                `;
+                filesList.appendChild(div);
+            });
+        });
+        
+        if (data.minutes.length === 0) {
+            minutesList.innerHTML = '<div class="empty-state">No minutes yet</div>';
+            return;
+        }
+        
+        const sorted = [...data.minutes].sort((a, b) => 
+            new Date(b.date) - new Date(a.date)
+        );
+        
+        minutesList.innerHTML = '';
+        
+        sorted.forEach(minute => {
+            const member = data.members.find(m => m.id === minute.memberId);
+            const div = document.createElement('div');
+            div.className = 'minute-item';
+            
+            let attachmentsHTML = '';
+            if (minute.attachments && minute.attachments.length > 0) {
+                attachmentsHTML = '<div class="file-attachments" style="margin-top: 10px;">';
+                minute.attachments.forEach(file => {
+                    attachmentsHTML += `
+                        <div class="file-item">
+                            <span class="file-icon">${getFileIcon(file.type)}</span>
+                            <span class="file-name">${file.name}</span>
+                            ${isAdmin ? `<button class="edit-btn delete-btn" onclick="App.deleteMinuteFile(${minute.id}, '${file.id}')">🗑️</button>` : ''}
+                        </div>
+                    `;
+                });
+                attachmentsHTML += '</div>';
+            }
+            
+            div.innerHTML = `
+                <div class="minute-header">
+                    <div class="minute-author">${member ? member.name : 'Unknown'}</div>
+                    <div class="minute-date">${minute.date}</div>
+                </div>
+                <div class="minute-content">${minute.content}</div>
+                ${attachmentsHTML}
+                ${isAdmin ? `
+                    <div class="edit-controls">
+                        <button class="edit-btn" onclick="App.editMinute(${minute.id})">✏️ Edit</button>
+                        <button class="edit-btn delete-btn" onclick="App.deleteMinute(${minute.id})">🗑️ Delete</button>
+                    </div>
+                ` : ''}
+            `;
+            minutesList.appendChild(div);
+        });
+        
+        // Set textarea for current user
+        if (currentUser) {
+            document.getElementById('minuteText').value = '';
+        }
+    }
+    
+    // Save minute
+    function saveMinute() {
+        if (!currentUser) {
+            alert("Please select your name first");
+            return;
+        }
+        
+        const text = document.getElementById('minuteText').value.trim();
+        if (!text) {
+            alert("Please write something first");
+            return;
+        }
+        
+        const files = document.getElementById('minuteFiles').files;
+        const minute = {
+            id: Date.now(),
+            memberId: currentUser,
+            content: text,
+            date: new Date().toISOString().split('T')[0],
+            timestamp: new Date().toISOString()
+        };
+        
+        // Process attachments
+        if (files.length > 0) {
+            minute.attachments = [];
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const fileData = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result.split(',')[1],
+                        uploaded: new Date().toISOString()
+                    };
+                    minute.attachments.push(fileData);
+                    
+                    if (minute.attachments.length === files.length) {
+                        data.minutes.push(minute);
+                        saveData();
+                        loadMinutes();
+                        clearMinuteForm();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        } else {
+            data.minutes.push(minute);
+            saveData();
+            loadMinutes();
+            clearMinuteForm();
+        }
+    }
+    
+    function clearMinuteForm() {
+        document.getElementById('minuteText').value = '';
+        document.getElementById('minuteFiles').value = '';
+        document.getElementById('minuteFilesList').innerHTML = '';
+    }
+    
+    // Edit minute
+    function editMinute(minuteId) {
+        if (!isAdmin) return;
+        
+        const minute = data.minutes.find(m => m.id === minuteId);
+        if (!minute) return;
+        
+        const newContent = prompt("Edit minute content:", minute.content);
+        if (newContent === null) return;
+        
+        if (newContent.trim()) {
+            minute.content = newContent.trim();
+            saveData();
+            loadMinutes();
+        }
+    }
+    
+    // Delete minute
+    function deleteMinute(minuteId) {
+        if (!isAdmin) return;
+        
+        if (confirm("Delete this minute?")) {
+            const index = data.minutes.findIndex(m => m.id === minuteId);
+            if (index > -1) {
+                data.minutes.splice(index, 1);
+                saveData();
+                loadMinutes();
+            }
+        }
+    }
+    
+    // Delete minute file
+    function deleteMinuteFile(minuteId, fileId) {
+        if (!isAdmin) return;
+        
+        const minute = data.minutes.find(m => m.id === minuteId);
+        if (!minute || !minute.attachments) return;
+        
+        const index = minute.attachments.findIndex(f => f.id === fileId);
+        if (index > -1) {
+            minute.attachments.splice(index, 1);
+            saveData();
+            loadMinutes();
+        }
+    }
+    
+    // Load decisions
+    function loadDecisions() {
+        const decisionsList = document.getElementById('decisionsList');
+        
+        // Setup file input
+        document.getElementById('decisionFiles').addEventListener('change', function(e) {
+            const filesList = document.getElementById('decisionFilesList');
+            filesList.innerHTML = '';
+            
+            Array.from(e.target.files).forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span class="file-icon">${getFileIcon(file.type)}</span>
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">(${formatFileSize(file.size)})</span>
+                `;
+                filesList.appendChild(div);
+            });
+        });
+        
+        if (data.decisions.length === 0) {
+            decisionsList.innerHTML = '<div class="empty-state">No decisions yet</div>';
+            return;
+        }
+        
+        const sorted = [...data.decisions].sort((a, b) => 
+            new Date(b.date) - new Date(a.date)
+        );
+        
+        decisionsList.innerHTML = '';
+        
+        sorted.forEach(decision => {
+            const div = document.createElement('div');
+            div.className = 'decision-item';
+            
+            let attachmentsHTML = '';
+            if (decision.attachments && decision.attachments.length > 0) {
+                attachmentsHTML = '<div class="file-attachments" style="margin-top: 10px;">';
+                decision.attachments.forEach(file => {
+                    attachmentsHTML += `
+                        <div class="file-item">
+                            <span class="file-icon">${getFileIcon(file.type)}</span>
+                            <span class="file-name">${file.name}</span>
+                            ${isAdmin ? `<button class="edit-btn delete-btn" onclick="App.deleteDecisionFile(${decision.id}, '${file.id}')">🗑️</button>` : ''}
+                        </div>
+                    `;
+                });
+                attachmentsHTML += '</div>';
+            }
+            
+            div.innerHTML = `
+                <div class="decision-title">${decision.title}</div>
+                <div class="decision-content">${decision.content}</div>
+                ${attachmentsHTML}
+                <div class="decision-meta">
+                    <span>${decision.date}</span>
+                    ${isAdmin ? `
+                        <div style="display: flex; gap: 5px;">
+                            <button class="edit-btn" onclick="App.editDecision(${decision.id})">✏️ Edit</button>
+                            <button class="edit-btn delete-btn" onclick="App.deleteDecision(${decision.id})">🗑️ Delete</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            decisionsList.appendChild(div);
+        });
+    }
+    
+    // Save decision
+    function saveDecision() {
+        if (!isAdmin) return;
+        
+        const title = document.getElementById('decisionTitle').value.trim();
+        const content = document.getElementById('decisionContent').value.trim();
+        const files = document.getElementById('decisionFiles').files;
+        
+        if (!title || !content) {
+            alert("Please fill both title and content");
+            return;
+        }
+        
+        const decision = {
+            id: Date.now(),
+            title: title,
+            content: content,
+            date: new Date().toISOString().split('T')[0],
+            timestamp: new Date().toISOString()
+        };
+        
+        // Process attachments
+        if (files.length > 0) {
+            decision.attachments = [];
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const fileData = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result.split(',')[1],
+                        uploaded: new Date().toISOString()
+                    };
+                    decision.attachments.push(fileData);
+                    
+                    if (decision.attachments.length === files.length) {
+                        data.decisions.push(decision);
+                        saveData();
+                        loadDecisions();
+                        clearDecisionForm();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        } else {
+            data.decisions.push(decision);
+            saveData();
+            loadDecisions();
+            clearDecisionForm();
+        }
+    }
+    
+    function clearDecisionForm() {
+        document.getElementById('decisionTitle').value = '';
+        document.getElementById('decisionContent').value = '';
+        document.getElementById('decisionFiles').value = '';
+        document.getElementById('decisionFilesList').innerHTML = '';
+    }
+    
+    // Edit decision
+    function editDecision(decisionId) {
+        if (!isAdmin) return;
+        
+        const decision = data.decisions.find(d => d.id === decisionId);
+        if (!decision) return;
+        
+        const newTitle = prompt("Edit decision title:", decision.title);
+        if (newTitle === null) return;
+        
+        const newContent = prompt("Edit decision content:", decision.content);
+        if (newContent === null) return;
+        
+        if (newTitle.trim() && newContent.trim()) {
+            decision.title = newTitle.trim();
+            decision.content = newContent.trim();
+            saveData();
+            loadDecisions();
+        }
+    }
+    
+    // Delete decision
+    function deleteDecision(decisionId) {
+        if (!isAdmin) return;
+        
+        if (confirm("Delete this decision?")) {
+            const index = data.decisions.findIndex(d => d.id === decisionId);
+            if (index > -1) {
+                data.decisions.splice(index, 1);
+                saveData();
+                loadDecisions();
+            }
+        }
+    }
+    
+    // Delete decision file
+    function deleteDecisionFile(decisionId, fileId) {
+        if (!isAdmin) return;
+        
+        const decision = data.decisions.find(d => d.id === decisionId);
+        if (!decision || !decision.attachments) return;
+        
+        const index = decision.attachments.findIndex(f => f.id === fileId);
+        if (index > -1) {
+            decision.attachments.splice(index, 1);
+            saveData();
+            loadDecisions();
+        }
+    }
+    
+    // Load admin tools
+    function loadAdminTools() {
+        // Setup import file input
+        document.getElementById('importFiles').addEventListener('change', function(e) {
+            const filesList = document.getElementById('importFilesList');
+            filesList.innerHTML = '';
+            
+            importFiles = Array.from(e.target.files);
+            
+            importFiles.forEach(file => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `
+                    <span class="file-icon">${getFileIcon(file.type)}</span>
+                    <span class="file-name">${file.name}</span>
+                    <span class="file-size">(${formatFileSize(file.size)})</span>
+                `;
+                filesList.appendChild(div);
+            });
+        });
+        
+        updateSystemStatus();
+    }
+    
+    // Process import
+    function processImport() {
+        if (!isAdmin || importFiles.length === 0) return;
+        
+        let jsonData = null;
+        const otherFiles = [];
+        
+        // Separate JSON from other files
+        importFiles.forEach(file => {
+            if (file.type === 'application/json') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        jsonData = JSON.parse(e.target.result);
+                        if (confirm("Replace current data with imported JSON?")) {
+                            data = jsonData;
+                            validateData();
+                            saveData();
+                            alert("Data imported successfully!");
+                            location.reload();
+                        }
+                    } catch(error) {
+                        alert("Invalid JSON file");
+                    }
+                };
+                reader.readAsText(file);
+            } else {
+                otherFiles.push(file);
+            }
+        });
+        
+        // Process other files
+        if (otherFiles.length > 0) {
+            if (!data.files) data.files = [];
+            
+            otherFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const fileData = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: e.target.result.split(',')[1],
+                        uploaded: new Date().toISOString()
+                    };
+                    data.files.push(fileData);
+                    
+                    if (data.files.length === otherFiles.length + (jsonData ? 0 : data.files.length)) {
+                        saveData();
+                        alert(`Imported ${otherFiles.length} file(s) successfully!`);
+                        document.getElementById('importFiles').value = '';
+                        document.getElementById('importFilesList').innerHTML = '';
+                        importFiles = [];
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    }
+    
+    // Export data
+    function exportData() {
+        if (!isAdmin) return;
+        
+        const exportData = {
+            ...data,
+            exportDate: new Date().toISOString(),
+            exportNote: 'AMAMA-2019 Data Export'
+        };
+        
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `amama-data-${new Date().toISOString().split('T')[0]}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+    
+    // Export all files
+    function exportAllFiles() {
+        if (!isAdmin) return;
+        
+        // Create zip file of all attachments
+        alert("File export would require a zip library. For now, use JSON export.");
+    }
+    
+    // Backup data
+    function backupData() {
+        if (!isAdmin) return;
+        
+        localStorage.setItem(BACKUP_STORAGE, JSON.stringify(data));
+        alert("Backup created successfully!");
+    }
+    
+    // Restore backup
+    function restoreBackup() {
+        if (!isAdmin) return;
+        
+        const backup = localStorage.getItem(BACKUP_STORAGE);
+        if (!backup) {
+            alert("No backup found!");
+            return;
+        }
+        
+        if (confirm("Restore from backup? Current data will be replaced.")) {
+            try {
+                data = JSON.parse(backup);
+                saveData();
+                alert("Backup restored successfully!");
+                location.reload();
+            } catch(error) {
+                alert("Invalid backup data");
+            }
+        }
+    }
+    
+    // Clear all data
+    function clearAllData() {
+        if (!isAdmin) return;
+        
+        if (confirm("⚠️ WARNING: This will delete ALL data including members, transactions, minutes, and decisions. Continue?")) {
+            if (confirm("Are you ABSOLUTELY sure? This cannot be undone!")) {
+                data = getDefaultData();
+                saveData();
+                alert("All data cleared!");
+                location.reload();
+            }
+        }
+    }
+    
+    // Update system status
+    function updateSystemStatus() {
+        const systemStatus = document.getElementById('systemStatus');
+        if (!systemStatus) return;
+        
+        let status = `👥 Members: ${data.members.length}\n`;
+        status += `📝 Minutes: ${data.minutes.length}\n`;
+        status += `💳 Transactions: ${data.transactions.length}\n`;
+        status += `🎯 Decisions: ${data.decisions.length}\n`;
+        status += `📎 Files: ${data.files ? data.files.length : 0}\n`;
+        status += `⏰ Last Updated: ${new Date(data.lastUpdate).toLocaleString()}\n`;
+        status += `🔒 Mode: ${isAdmin ? 'Admin 👑' : 'Member 👤'}\n`;
+        status += `💾 Storage: ${(JSON.stringify(data).length / 1024).toFixed(2)} KB`;
+        
+        systemStatus.textContent = status;
+    }
+    
+    // Helper functions
+    function getFileIcon(fileType) {
+        if (fileType.includes('image')) return '🖼️';
+        if (fileType.includes('pdf')) return '📄';
+        if (fileType.includes('text')) return '📝';
+        if (fileType.includes('word') || fileType.includes('document')) return '📋';
+        return '📎';
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    // Initialize app
+    function init() {
+        initData();
+        initNavigation();
+        
+        // Initialize with first member
+        if (data.members.length > 0) {
+            currentUser = data.members[0].id;
+        }
+        
+        // Load initial tab
+        loadCurrentTab();
+        
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            if (isAdmin) {
+                saveData();
+            }
+        }, 30000);
+    }
+    
+    // Public API
+    return {
+        init,
+        // Navigation
+        switchTab,
+        // Members
+        loadMembers,
+        addMember,
+        editMember,
+        deleteMember,
+        // Balances
+        loadBalances,
+        editBalance,
+        autoAdjustAllBalances,
+        resetCurrentBalance,
+        resetAllBalances,
+        // Transactions
+        loadTransactions,
+        saveTransaction,
+        editTransaction,
+        deleteTransaction,
+        deleteTransactionFile,
+        // Minutes
+        loadMinutes,
+        saveMinute,
+        editMinute,
+        deleteMinute,
+        deleteMinuteFile,
+        // Decisions
+        loadDecisions,
+        saveDecision,
+        editDecision,
+        deleteDecision,
+        deleteDecisionFile,
+        // Admin Tools
+        loadAdminTools,
+        processImport,
+        exportData,
+        exportAllFiles,
+        backupData,
+        restoreBackup,
+        clearAllData,
+        // Password
+        showPasswordOverlay,
+        hidePasswordOverlay,
+        verifyPassword
+    };
+})();
+
+// Initialize app
+document.addEventListener('DOMContentLoaded', App.init);
+</script>
+</body>
+</html>
